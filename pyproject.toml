@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-toolkit-team"
+version = "1.0.0"
+description = "Team ComfyUI nodes and workflows for GrsAI, OpenAI Images and QuickRouter."
+requires-python = ">=3.10"
+dependencies = ["requests", "python-dotenv"]
+
+[project.urls]
+Repository = "https://github.com/cho1ce-im/ComfyUI-Toolkit-Public"
+
+[tool.comfy]
+DisplayName = "ComfyUI Toolkit (Team)"
