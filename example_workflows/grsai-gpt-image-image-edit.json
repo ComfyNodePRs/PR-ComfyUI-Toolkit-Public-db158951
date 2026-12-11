@@ -1,0 +1,513 @@
+{
+  "id": "c0c9cc59-f5ca-5936-815f-14bfa7892da1",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "GrsAISessionCredential",
+      "pos": [
+        30,
+        250
+      ],
+      "size": [
+        380,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "api_key",
+          "name": "api_key",
+          "type": "STRING",
+          "widget": {
+            "name": "api_key"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "凭据",
+          "name": "凭据",
+          "type": "GRSAI_SESSION_CREDENTIAL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "GrsAI · 在这里填 API 密钥",
+      "properties": {
+        "Node name for S&R": "GrsAISessionCredential"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "api_key": ""
+      },
+      "color": "#223b55",
+      "bgcolor": "#182d44"
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [
+        30,
+        440
+      ],
+      "size": [
+        380,
+        330
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "加载参考图 · 点上传替换示例",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "Grsai_GPTImageSession",
+      "pos": [
+        480,
+        250
+      ],
+      "size": [
+        460,
+        920
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "credential",
+          "name": "credential",
+          "type": "GRSAI_SESSION_CREDENTIAL",
+          "link": 2
+        },
+        {
+          "label": "图像 1",
+          "localized_name": "image_1",
+          "name": "image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "label": "图像 2",
+          "localized_name": "image_2",
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "label": "图像 3",
+          "localized_name": "image_3",
+          "name": "image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "prompt_input",
+          "name": "prompt_input",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "num_images",
+          "name": "num_images",
+          "type": "COMBO",
+          "widget": {
+            "name": "num_images"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aspect_ratio",
+          "name": "aspect_ratio",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aspect_ratio_hd",
+          "name": "aspect_ratio_hd",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio_hd"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "quality",
+          "name": "quality",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "quality"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "status",
+          "name": "status",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "GrsAI GPT Image · 参考图编辑",
+      "properties": {
+        "Node name for S&R": "Grsai_GPTImageSession"
+      },
+      "widgets_values": [
+        "横向 16:9，日系彩色漫画单格。男主第一人称，坐在木桌前正对居中的显示器。深灰袖口的双手仍停在键盘上。\n\n女主从椅背后绕过男主的双肩，准备蒙住他的眼睛。定格在双手刚进入男主余光、还没合拢的一瞬。左右两侧各露出四根自然并拢的手指，只看到指尖到中间指节，以及一点掌缘。掌心仍朝男主，也就是朝镜头；手指整体水平，微微弯曲。大半个手掌、手腕和袖子都被画框裁掉，只在最边缘露一点奶油色袖口。\n\n两侧指尖各自只伸入画面约六分之一，停在显示器边框外侧。手指与屏幕之间留一条看得见的背景，整块屏幕保持无遮挡。男主的双手仍放在键盘上，视线还停在文档里。",
+        "gpt-image-2.6-sunburst",
+        "1",
+        "auto",
+        "3840x2160 (16:9, 4K)",
+        "high",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "prompt": "横向 16:9，日系彩色漫画单格。男主第一人称，坐在木桌前正对居中的显示器。深灰袖口的双手仍停在键盘上。\n\n女主从椅背后绕过男主的双肩，准备蒙住他的眼睛。定格在双手刚进入男主余光、还没合拢的一瞬。左右两侧各露出四根自然并拢的手指，只看到指尖到中间指节，以及一点掌缘。掌心仍朝男主，也就是朝镜头；手指整体水平，微微弯曲。大半个手掌、手腕和袖子都被画框裁掉，只在最边缘露一点奶油色袖口。\n\n两侧指尖各自只伸入画面约六分之一，停在显示器边框外侧。手指与屏幕之间留一条看得见的背景，整块屏幕保持无遮挡。男主的双手仍放在键盘上，视线还停在文档里。",
+        "model": "gpt-image-2.6-sunburst",
+        "num_images": "1",
+        "aspect_ratio": "auto",
+        "aspect_ratio_hd": "3840x2160 (16:9, 4K)",
+        "quality": "high",
+        "background": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "SaveImage",
+      "pos": [
+        980,
+        250
+      ],
+      "size": [
+        370,
+        380
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "保存生成结果",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "GrsAI/GPTImage_Edit"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "GrsAI/GPTImage_Edit"
+      }
+    },
+    {
+      "id": 6,
+      "type": "PreviewAny",
+      "pos": [
+        980,
+        680
+      ],
+      "size": [
+        370,
+        180
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "调用状态 · 出错看这里",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "pos": [
+        30,
+        40
+      ],
+      "size": [
+        700,
+        140
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "GrsAI · GPT Image · 参考图编辑",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "在蓝色 API 节点填写当前平台的密钥。上传 2 张参考图。修改提示词后运行。调用会计费；示例不包含密钥。"
+      ],
+      "widgets_values_named": {
+        "text": "在蓝色 API 节点填写当前平台的密钥。上传 2 张参考图。修改提示词后运行。调用会计费；示例不包含密钥。"
+      },
+      "color": "#292d35",
+      "bgcolor": "#1e222b"
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        30,
+        890
+      ],
+      "size": [
+        380,
+        330
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "加载参考图 · 点上传替换示例",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    }
+  ],
+  "links": [
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      1,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "GRSAI_SESSION_CREDENTIAL"
+    ],
+    [
+      5,
+      3,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ],
+    [
+      6,
+      8,
+      0,
+      4,
+      2,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.1000000000000003,
+      "offset": [
+        -269.69196122554155,
+        -147.55946500987955
+      ]
+    }
+  },
+  "version": 0.4
+}

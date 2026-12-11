@@ -1,0 +1,364 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "GrsAISessionCredential",
+      "title": "GrsAI · 在这里填 API 密钥",
+      "pos": [
+        30,
+        248
+      ],
+      "size": [
+        380,
+        78
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "凭据",
+          "type": "GRSAI_SESSION_CREDENTIAL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GrsAISessionCredential"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "api_key": ""
+      },
+      "color": "#223b55",
+      "bgcolor": "#182d44"
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "title": "参考图 1 · 主体",
+      "pos": [
+        30,
+        425
+      ],
+      "size": [
+        360,
+        270
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "Grsai_GPTImageSession",
+      "title": "GrsAI GPT Image · 双参考图融合",
+      "pos": [
+        476,
+        248
+      ],
+      "size": [
+        440,
+        360
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "credential",
+          "type": "GRSAI_SESSION_CREDENTIAL",
+          "link": 2
+        },
+        {
+          "name": "image_1",
+          "type": "IMAGE",
+          "link": 5,
+          "shape": 7
+        },
+        {
+          "name": "image_2",
+          "type": "IMAGE",
+          "link": 6,
+          "shape": 7
+        },
+        {
+          "name": "prompt_input",
+          "type": "STRING",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Grsai_GPTImageSession"
+      },
+      "widgets_values": [
+        "保留图1中马克杯的形状、机位和构图，用图2的陶土橙色替换杯身蓝色。背景改成图2的暖米色；不要把色块直接画进结果，只生成一张产品图。",
+        "gpt-image-2.6-flare",
+        "1",
+        "auto",
+        "1024x1024 (1:1, 1K)",
+        "medium",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "prompt": "保留图1中马克杯的形状、机位和构图，用图2的陶土橙色替换杯身蓝色。背景改成图2的暖米色；不要把色块直接画进结果，只生成一张产品图。",
+        "model": "gpt-image-2.6-flare",
+        "num_images": "1",
+        "aspect_ratio": "auto",
+        "aspect_ratio_hd": "1024x1024 (1:1, 1K)",
+        "quality": "medium",
+        "background": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "SaveImage",
+      "title": "保存生成结果",
+      "pos": [
+        975,
+        248
+      ],
+      "size": [
+        370,
+        375
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "GrsAI/GPTImage_DualReference"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "GrsAI/GPTImage_DualReference"
+      }
+    },
+    {
+      "id": 6,
+      "type": "PreviewAny",
+      "title": "调用状态 · 出错看这里",
+      "pos": [
+        975,
+        676
+      ],
+      "size": [
+        370,
+        175
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "title": "GrsAI · GPT Image · 双参考图融合",
+      "pos": [
+        30,
+        40
+      ],
+      "size": [
+        700,
+        140
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "在蓝色 API 节点填写当前平台的密钥。上传 2 张参考图。修改提示词后运行。调用会计费；示例不包含密钥。"
+      ],
+      "widgets_values_named": {
+        "text": "在蓝色 API 节点填写当前平台的密钥。上传 2 张参考图。修改提示词后运行。调用会计费；示例不包含密钥。"
+      },
+      "color": "#292d35",
+      "bgcolor": "#1e222b"
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "title": "参考图 2 · 色板或风格",
+      "pos": [
+        30,
+        758
+      ],
+      "size": [
+        360,
+        270
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    }
+  ],
+  "links": [
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "GRSAI_SESSION_CREDENTIAL"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      1,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      3,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ],
+    [
+      6,
+      8,
+      0,
+      4,
+      2,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.76,
+      "offset": [
+        82,
+        92
+      ]
+    }
+  },
+  "version": 0.4,
+  "id": "fd8dee72-72b4-5fdf-9e55-f8a920d7dedb",
+  "revision": 0
+}

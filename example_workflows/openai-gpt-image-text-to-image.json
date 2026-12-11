@@ -1,0 +1,446 @@
+{
+  "id": "8c276a2a-da73-58ca-80ed-01726fbfe4be",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "OpenAIImagesProvider",
+      "pos": [
+        30,
+        250
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "api_key",
+          "name": "api_key",
+          "type": "STRING",
+          "widget": {
+            "name": "api_key"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "provider",
+          "name": "provider",
+          "type": "CUSTOM_ENDPOINT_PROVIDER",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "OpenAI 官方 · API 密钥 / 模型",
+      "properties": {
+        "Node name for S&R": "OpenAIImagesProvider"
+      },
+      "widgets_values": [
+        "",
+        "gpt-image-2.6-flare"
+      ],
+      "widgets_values_named": {
+        "api_key": "",
+        "model": "gpt-image-2.6-flare"
+      },
+      "color": "#223b55",
+      "bgcolor": "#182d44"
+    },
+    {
+      "id": 3,
+      "type": "CustomEndpointGPTImage",
+      "pos": [
+        480,
+        250
+      ],
+      "size": [
+        430,
+        540
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "provider",
+          "name": "provider",
+          "type": "CUSTOM_ENDPOINT_PROVIDER",
+          "link": 2
+        },
+        {
+          "label": "图像 1",
+          "localized_name": "image_1",
+          "name": "image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "size",
+          "name": "size",
+          "type": "COMBO",
+          "widget": {
+            "name": "size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "custom_width",
+          "name": "custom_width",
+          "type": "INT",
+          "widget": {
+            "name": "custom_width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "custom_height",
+          "name": "custom_height",
+          "type": "INT",
+          "widget": {
+            "name": "custom_height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "type": "COMBO",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "quality",
+          "name": "quality",
+          "type": "COMBO",
+          "widget": {
+            "name": "quality"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "output_format",
+          "name": "output_format",
+          "type": "COMBO",
+          "widget": {
+            "name": "output_format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "output_compression",
+          "name": "output_compression",
+          "type": "INT",
+          "widget": {
+            "name": "output_compression"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "moderation",
+          "name": "moderation",
+          "type": "COMBO",
+          "widget": {
+            "name": "moderation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "response_format",
+          "name": "response_format",
+          "type": "COMBO",
+          "widget": {
+            "name": "response_format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "n",
+          "name": "n",
+          "type": "INT",
+          "widget": {
+            "name": "n"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "max_concurrency",
+          "name": "max_concurrency",
+          "type": "INT",
+          "widget": {
+            "name": "max_concurrency"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "shape": 6,
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "texts",
+          "name": "texts",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "request_log",
+          "name": "request_log",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "response_log",
+          "name": "response_log",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "GPT Image · 文生图",
+      "properties": {
+        "Node name for S&R": "CustomEndpointGPTImage"
+      },
+      "widgets_values": [
+        "一只红色陶瓷马克杯放在浅米色桌面上，柔和自然光，极简产品摄影，主体居中，无文字。",
+        "1024x1024",
+        1024,
+        1024,
+        "不发送",
+        "low",
+        "不发送",
+        -1,
+        "不发送",
+        "不发送",
+        1,
+        -1,
+        "fixed",
+        1
+      ],
+      "widgets_values_named": {
+        "prompt": "一只红色陶瓷马克杯放在浅米色桌面上，柔和自然光，极简产品摄影，主体居中，无文字。",
+        "size": "1024x1024",
+        "custom_width": 1024,
+        "custom_height": 1024,
+        "background": "不发送",
+        "quality": "low",
+        "output_format": "不发送",
+        "output_compression": -1,
+        "moderation": "不发送",
+        "response_format": "不发送",
+        "n": 1,
+        "seed": -1,
+        "control_after_generate": "fixed",
+        "max_concurrency": 1
+      }
+    },
+    {
+      "id": 4,
+      "type": "SaveImage",
+      "pos": [
+        980,
+        250
+      ],
+      "size": [
+        370,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "保存生成结果",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "OpenAI/GPTImage_Generate"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "OpenAI/GPTImage_Generate"
+      }
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        980,
+        680
+      ],
+      "size": [
+        370,
+        180
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "源",
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "调用状态 · 出错看这里",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 6,
+      "type": "MarkdownNote",
+      "pos": [
+        30,
+        40
+      ],
+      "size": [
+        700,
+        140
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "OpenAI 官方 · GPT Image · 文生图",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "在蓝色 API 节点填写当前平台的密钥。修改提示词后运行。调用会计费；示例不包含密钥。"
+      ],
+      "widgets_values_named": {
+        "text": "在蓝色 API 节点填写当前平台的密钥。修改提示词后运行。调用会计费；示例不包含密钥。"
+      },
+      "color": "#292d35",
+      "bgcolor": "#1e222b"
+    }
+  ],
+  "links": [
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      3,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "CUSTOM_ENDPOINT_PROVIDER"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.1,
+      "offset": [
+        -84.4632341697399,
+        -121.1466549337265
+      ]
+    }
+  },
+  "version": 0.4
+}
